@@ -2,8 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
-
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+import { apiFetch } from "../lib/apiClient";
 
 const WELCOME = {
   role: "bot",
@@ -120,11 +119,12 @@ export default function FitnessChatBot() {
     const historySnapshot = historyRef.current.slice(-MAX_HISTORY);
 
     try {
-      const res = await fetch(`${API}/api/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, history: historySnapshot }),
-      });
+      const result = await apiFetch(
+  "/api/chat",
+  {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
       if (!res.ok) throw new Error("Request failed");
       const data = await res.json();
       const botText = data.reply;

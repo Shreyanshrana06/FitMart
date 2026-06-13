@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../auth/useAuth';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+import { apiFetch } from "../lib/apiClient";
 
 const CATEGORIES = [
   { id: 'bug',     label: 'Bug' },
@@ -247,12 +247,14 @@ export default function ReportBugButton() {
           reporterEmail: user?.email || '',
         });
       }
-
-      const res = await fetch(`${API}/api/bugs`, { method: 'POST', headers, body });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data?.error || 'Server error. Please try again.');
-      }
+      const result = await apiFetch(
+  "/api/something",
+  {
+    method: "POST",
+    body: JSON.stringify(data),
+  }
+);
+      
 
       // Show success overlay inside modal, then close after 1.8s
       setSuccess(true);
